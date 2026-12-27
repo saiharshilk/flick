@@ -35,6 +35,7 @@ const guide = {
   digicam: ['2006 Digicam', 'Warm pink tones, deep blacks and a soft glow around bright lights. Fine texture stays quieter in daylight and gets grainier in shadows.', 'Parties and flash snapshots'],
   moody: ['Moody', 'Darkens midtones and deepens blacks while keeping lamps bright. Fine detail stays crisp, with no added grain.', 'City lights and evening portraits'],
   'portrait-400': ['Kodak Portra 400', 'Lifts shadow detail and softens bright tones. Color gets richer with a hint of warmth and fine grain.', 'Portraits in window light'],
+  'portra-air': ['Portra 400 · EI 200', 'A brighter interpretation inspired by Portra 400 exposed at ISO 200. Lifts darker photos more strongly and softens color. Try the standard version if the scene looks washed out.', 'Backlit portraits and weddings'],
   'toy-120': ['Holga 120N', 'The center stays clearer while the corners get darker and blurrier. Color stays close to the original with light grain and punchier contrast.', 'Centered subjects and dreamy landscapes'],
   silver: ['Ilford HP5 Plus', 'A black-and-white scan look with open shadows, bright midtones and visible grain. Highlights ease into white.', 'Street scenes and soft daylight'],
   'pocket-07': ['Canon PowerShot SD1000', 'Daylight stays fairly clean with bright colors. In dim scenes, the smallest details soften, especially in shadows.', 'Day trips and candid snapshots'],

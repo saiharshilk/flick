@@ -31,7 +31,7 @@ These are creative interpretations of recurring traits in reference photos and t
 | Lumix GX9 L.Monochrome D | [Panasonic GX9 manual, page 63](https://help.na.panasonic.com/wp-content/uploads/2023/02/DCGX9_DVQX1379ZA_ENG.pdf#page=63) describes emphatic highlights and shadows in monochrome. |
 | Studio | An original clean digital profile with open shadows, restrained color and local sharpening, without added noise. |
 
-Edit the profiles in `lib/looks.js`. Each defines a five-point brightness curve, saturation and optional color, lens and texture settings. All twelve export at 97% JPEG quality.
+Edit the profiles in `lib/looks.js`. Each defines a five-point brightness curve, saturation and optional color, lens and texture settings. All thirteen export at 97% JPEG quality.
 
 ## Notes
 
