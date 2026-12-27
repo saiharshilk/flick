@@ -30,13 +30,47 @@ let filter = 'digicam';
 
 // ---------- filter choice ----------
 
+// Keep stable IDs for saved preferences and filenames.
+const guide = {
+  digicam: ['2006 Digicam', 'Warm pink tones, deep blacks and a soft glow around bright lights. Expect fuzzy detail and speckled shadows, especially in night shots.', 'Parties and flash snapshots'],
+  moody: ['Moody', 'Darkens midtones and deepens blacks while keeping lamps bright. Fine detail stays crisp, with no added grain.', 'City lights and evening portraits'],
+  'portrait-400': ['Kodak Portra 400', 'Softens contrast, brightens faces and warms highlights. Blacks fade slightly and fine grain gives smooth areas a little texture.', 'Portraits in window light'],
+  'toy-120': ['Holga 120', 'The center stays clearer while the corners get darker and blurrier. Expect greenish shadows, golden highlights and visible grain.', 'Centered subjects and dreamy landscapes'],
+  silver: ['B&W Film', 'Removes color and gives you deep blacks, bright whites and noticeable grain. Red tones come out lighter than blues.', 'Street scenes and dramatic side light'],
+  'pocket-07': ['Canon PowerShot SD1000', 'Cool whites and punchy colors give daylight a crisp feel. Dark areas lose fine detail and pick up colored speckles.', 'Day trips and candid snapshots'],
+  chrome: ['Fujifilm Classic Chrome', 'Mutes bright colors and deepens shadows with a cool blue tint. Highlights stay gently warm.', 'Travel photos and overcast streets'],
+  positive: ['Ricoh GR III', 'Positive Film style boosts saturation and contrast. Colors pop, edges sharpen and shadows get deeper.', 'Colorful signs and sunlit architecture'],
+  studio: ['Modern Full Frame', 'Opens up shadows and sharpens fine textures while keeping colors close to the original. No added grain or dark corners.', 'Landscapes and clean product shots'],
+};
+
 const filterPills = Object.entries(FILTERS).map(([id, preset]) => {
   const button = el('button', 'look');
   button.type = 'button';
   button.dataset.filter = id;
   button.title = preset.tagline;
-  button.append(el('span', 'sample'), el('span', '', preset.label || id));
-  $('looks').append(button);
+  const [name, description, subject] = guide[id];
+  const sample = el('span', 'sample');
+  button.append(sample, el('span', '', name));
+  const info = el('button', 'info', 'ⓘ');
+  info.type = 'button';
+  info.setAttribute('aria-label', 'About ' + name);
+  info.setAttribute('aria-haspopup', 'dialog');
+  info.addEventListener('click', () => {
+    $('lookName').textContent = name;
+    $('lookText').textContent = description;
+    $('lookUse').textContent = subject;
+    $('example').replaceChildren();
+    if (sample.firstChild) {
+      const img = new Image();
+      img.alt = name + ' preview';
+      img.src = sample.firstChild.toDataURL();
+      $('example').append(img);
+    }
+    $('guide').showModal();
+  });
+  const card = el('div', 'choice');
+  card.append(button, info);
+  $('looks').append(card);
   return button;
 });
 
@@ -74,9 +108,9 @@ for (const pill of filterPills) {
 function renderFilter() {
   for (const pill of filterPills) pill.setAttribute('aria-pressed', String(pill.dataset.filter === filter));
   const active = filterPills.find(p => p.dataset.filter === filter);
-  $('looks').scrollLeft = active.offsetLeft - ($('looks').clientWidth - active.offsetWidth)/2;
+  $('looks').scrollLeft = active.parentElement.offsetLeft - ($('looks').clientWidth - active.parentElement.offsetWidth)/2;
   $('description').textContent = FILTERS[filter].tagline;
-  $('tagline').textContent = FILTERS[filter].label || filter;
+  $('tagline').textContent = guide[filter][0];
 }
 
 // ---------- date stamp toggle ----------
