@@ -37,4 +37,30 @@ Sony's model field says MODEL-NAME. The body identification comes from the revie
 | Sony ST to IN, Creative Look 01 → 07 | 10.03 | 3.69 |
 | GX9 Standard to L.Monochrome D | 18.08 | 7.74 |
 
-The Olympus look only received the Natural baseline adjustment. Modern Full Frame uses the Sony baseline as a generic reference. Neither has a measured mode-specific score. The SD1000 lacked a verified pair. Portra and Holga are analog references. B&W Film, Digicam and Moody have no single target body. These six profiles remain unchanged.
+The Olympus look only received the Natural baseline adjustment. Modern Full Frame uses the Sony baseline as a generic reference. Neither has a measured mode-specific score.
+
+## Film scans and additional tests
+
+These measurements describe the particular scans and test images below. Development, scanner settings, exposure and the input camera all affect the result. Scores use the same scenes that informed tuning. No external photos are required at runtime.
+
+### Kodak Portra 400
+
+[Cameron Eng’s seven comparisons](https://www.cameroneng.ca/journal/35mm-portra-400-vs-digital-comparison) pair 28 mm digital views with 35 mm film views scanned on an Epson. I used SIFT feature matching and a robust projective fit to locate corresponding points. Six scenes had at least 12 inliers. The first lacked enough reliable matches. I sampled local RGB averages every 12 pixels within the overlap, using a Gaussian with a five-pixel standard deviation. Water, moving subjects and viewpoint differences still affect the comparison.
+
+The new curve opens shadows, restrains upper midtones and increases saturation. The scans varied in warmth, so the warm shift stays subtle. Median scene mean absolute RGB error dropped from 18.33 to 15.26 on an 8-bit scale. In source order, excluding the first scene, the errors changed from 22.35, 10.49, 14.30, 14.19, 48.68 and 26.69 to 24.28, 9.66, 11.11, 9.83, 40.51 and 19.40. Five improved. There were no controlled skin-tone targets.
+
+### Holga 120N
+
+[Six square Holga 120N scans on Ilford XP2 Super](https://sethkush.com/post/2020/04/24/holga-pictures/) informed lens shading only. For each scan, I divided the 85th percentile brightness in radial bands by that in the center, then took medians across frames. With squared radius normalized to 1 at the corners, the bands 0.35–0.50, 0.55–0.70 and above 0.80 retained about 96%, 88% and 74%. The revised shading coefficient is 0.35, down from 0.69. Scene content affects those ratios. Edge detail varied too much for a reliable blur estimate. The color treatment remains creative.
+
+### Ilford HP5 Plus
+
+The former B&W Film slot now takes its tone and texture from [Iljitsch van Beijnum’s museum comparison](https://www.muada.com/2014/07-13-comparing-black-and-white-film-and-digital.html). The Nikon D7100, iPhone 5 and Canon SX280 monochrome images were each processed and compared with the HP5 Plus scan. Mean absolute differences across brightness percentiles 1–99 dropped from 23.43 to 5.75, 28.43 to 15.14 and 33.62 to 14.95 respectively. This is one scene. Monochrome inputs cannot establish the film’s spectral response.
+
+### Compacts and Moody
+
+For texture I measured 1.4826 times the median absolute difference between luminance and a one-pixel Gaussian blur. It includes subject texture and JPEG compression, so it is only a guide to noise and smoothing.
+
+- [Canon IXUS 70 / SD1000](https://www.photographyblog.com/pages/reviews/reviews_canon_digital_ixus_70_2.php) brick crops lose texture at higher sensitivity. An ISO 80 crop embedded in a dim test frame went from 5.18 to 3.87 after filtering, near the ISO 400 crop’s 3.73. This tests detail loss, not absolute color or ISO detection.
+- [2006 Canon IXUS 800 IS](https://www.photographyblog.com/pages/reviews/reviews_canon_digital_ixus_800_is_3.php) crops measured 1.35 at ISO 100 and 3.24 at ISO 800. Digicam’s bright and dim synthetic flat patches went from 5.27 and 12.82 to 1.30 and 3.76 with seed 2006. The patches differ from the review scene. Digicam retains its intentional pink cast and bloom.
+- Moody has no physical camera target. On a 1024 × 480 grayscale ramp, the number of center-row input levels below one output luminance unit among the darkest 64 fell from 18 to 6. This checks shadow separation only.

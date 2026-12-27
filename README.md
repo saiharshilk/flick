@@ -21,7 +21,7 @@ These are creative interpretations of recurring traits in reference photos and t
 | --- | --- |
 | Portrait 400 | [Kodak Portra 400](https://www.kodakprofessional.com/sites/default/files/2025-07/e4050.pdf) inspired a gentle portrait palette with warm highlights, lifted blacks and fine grain. |
 | Toy 120 | [Holga lens example](https://www.lomography.com/cameras/3317691-nikon-d70s/photos/17530935) inspired progressively softer focus and darker corners. The original frame stays intact. |
-| Silver | An original monochrome street print with strong midtone contrast, red-sensitive grayscale conversion and visible grain. |
+| Silver | An [Ilford HP5 Plus scan](https://www.muada.com/2014/07-13-comparing-black-and-white-film-and-digital.html) informed its lifted shadows, bright midtones and grain. |
 | Pocket 07 | [Canon IXUS 70 / SD1000 high-ISO tests](https://www.photographyblog.com/pages/reviews/reviews_canon_digital_ixus_70_2.php) inspired the shadow noise and smoothing. Scene brightness approximates ISO, so darker scenes get more noise. |
 | Chrome | [Fujifilm Classic Chrome](https://www.fujifilm-x.com/global/products/film-simulation/classic-chrome/) inspired muted color, selective magenta reduction and cool shadows. |
 | Positive | [Ricoh GR III Positive Film](https://www.ricoh-imaging.co.jp/english/support/qa/gr-3/) inspired strong saturation, paired here with crisp local contrast. |

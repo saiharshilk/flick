@@ -8,6 +8,9 @@
 <script type="module">
   try {
     const { looks } = await import("../lib/looks.js");
+    const { digicam } = await import("../lib/digicam.js");
+    const { moody } = await import("../lib/moody.js");
+    const profiles = { ...looks, digicam: { run: digicam, quality: 0.92 }, moody: { run: moody } };
     const source = document.createElement("canvas");
     source.width = 3840;
     source.height = 2559;
@@ -17,9 +20,9 @@
     gradient.addColorStop(1, "#eee");
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, 3840, 2559);
-    for (const [id, p] of Object.entries(looks)) {
-      const c = p.run(source, { width: 3840, height: 2559, seed: 456 });
-      const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.97));
+    for (const [id, p] of Object.entries(profiles)) {
+      const c = await p.run(source, { width: 3840, height: 2559, seed: 456 });
+      const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", p.quality ?? 0.97));
       const img = await createImageBitmap(blob);
       const sm = document.createElement("canvas");
       sm.width = 1;

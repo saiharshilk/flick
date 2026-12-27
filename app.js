@@ -32,12 +32,12 @@ let filter = 'digicam';
 
 // Keep stable IDs for saved preferences and filenames.
 const guide = {
-  digicam: ['2006 Digicam', 'Warm pink tones, deep blacks and a soft glow around bright lights. Expect fuzzy detail and speckled shadows, especially in night shots.', 'Parties and flash snapshots'],
+  digicam: ['2006 Digicam', 'Warm pink tones, deep blacks and a soft glow around bright lights. Fine texture stays quieter in daylight and gets grainier in shadows.', 'Parties and flash snapshots'],
   moody: ['Moody', 'Darkens midtones and deepens blacks while keeping lamps bright. Fine detail stays crisp, with no added grain.', 'City lights and evening portraits'],
-  'portrait-400': ['Kodak Portra 400', 'Softens contrast, brightens faces and warms highlights. Blacks fade slightly and fine grain gives smooth areas a little texture.', 'Portraits in window light'],
-  'toy-120': ['Holga 120', 'The center stays clearer while the corners get darker and blurrier. Color stays close to the original with light grain and punchier contrast.', 'Centered subjects and dreamy landscapes'],
-  silver: ['B&W Film', 'Removes color and gives you deep blacks, bright whites and noticeable grain. Red tones come out lighter than blues.', 'Street scenes and dramatic side light'],
-  'pocket-07': ['Canon PowerShot SD1000', 'Daylight stays fairly clean with bright colors. In dim scenes, shadows soften and pick up fine color noise.', 'Day trips and candid snapshots'],
+  'portrait-400': ['Kodak Portra 400', 'Lifts shadow detail and softens bright tones. Color gets richer with a hint of warmth and fine grain.', 'Portraits in window light'],
+  'toy-120': ['Holga 120N', 'The center stays clearer while the corners get darker and blurrier. Color stays close to the original with light grain and punchier contrast.', 'Centered subjects and dreamy landscapes'],
+  silver: ['Ilford HP5 Plus', 'A black-and-white scan look with open shadows, bright midtones and visible grain. Highlights ease into white.', 'Street scenes and soft daylight'],
+  'pocket-07': ['Canon PowerShot SD1000', 'Daylight stays fairly clean with bright colors. In dim scenes, the smallest details soften, especially in shadows.', 'Day trips and candid snapshots'],
   chrome: ['Fujifilm X100VI Classic Chrome', 'Subdues magentas and other bright colors and deepens shadows with a cool blue tint. Highlights stay close to neutral.', 'Travel photos and overcast streets'],
   positive: ['Ricoh GR III Positive Film', 'Positive Film deepens shadows and lower midtones. Crisp edges and restrained highlights help colors stand out.', 'Colorful signs and sunlit architecture'],
   'sony-fl': ['Sony α7 IV FL', 'Brighter midtones and restrained color make blues and greens stand out. Look at the sky and foliage.', 'Coastlines and leafy city streets'],
