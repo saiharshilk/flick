@@ -39,3 +39,7 @@ Edit the profiles in `lib/looks.js`. Each defines a five-point brightness curve,
 - EXIF is copied into the output, but saving to Photos on iOS through the share sheet strips location and date, so copies land at today's date.
 
 The ⓘ guide compares the original with a live rendering of each look. Before upload it uses [Alamo Square SFO1 by Urban](https://commons.wikimedia.org/wiki/File:Alamo_Square_SFO1.jpg), a public-domain photo bundled as sample.jpg. After upload it uses your first photo.
+
+## Measured adjustments
+
+See [Calibration notes](CALIBRATION.md) for the source exposures, method, limitations and before/after errors. The app expects rendered photos. RAW decoding was only used offline.
