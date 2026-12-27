@@ -59,20 +59,48 @@ const filterPills = Object.entries(FILTERS).map(([id, preset]) => {
     $('lookName').textContent = name;
     $('lookText').textContent = description;
     $('lookUse').textContent = subject;
-    $('example').replaceChildren();
-    if (sample.firstChild) {
-      const img = new Image();
-      img.alt = name + ' preview';
-      img.src = sample.firstChild.toDataURL();
-      $('example').append(img);
-    }
     $('guide').showModal();
+    compare(id);
   });
   const card = el('div', 'choice');
   card.append(button, info);
   $('looks').append(card);
   return button;
 });
+
+const demo = new Image();
+demo.src = './sample.jpg';
+const split = $('split');
+function moveDivider() {
+  $('example').style.setProperty('--split', split.value + '%');
+}
+split.addEventListener('input', moveDivider);
+
+let comparison = 0;
+async function compare(id) {
+  const request = ++comparison;
+  const item = items[0];
+  const source = item?.prepared?.img || demo;
+  $('example').hidden = true;
+  $('compareStatus').textContent = 'Developing preview…';
+  try {
+    await source.decode();
+    if (request !== comparison) return;
+    const scale = 800 / Math.max(source.naturalWidth, source.naturalHeight);
+    const width = Math.max(1, Math.round(source.naturalWidth * scale));
+    const height = Math.max(1, Math.round(source.naturalHeight * scale));
+    const result = await FILTERS[id].run(source, { width, height, seed: item?.seed ?? 2006 });
+    if (request !== comparison || !$('guide').open) return;
+    $('before').src = source.src;
+    $('after').replaceChildren(result);
+    split.value = 50;
+    moveDivider();
+    $('example').hidden = false;
+    $('compareStatus').textContent = 'Drag to compare';
+  } catch {
+    if (request === comparison) $('compareStatus').textContent = 'Preview unavailable. Try reopening this guide.';
+  }
+}
 
 // Use one small center crop for the entire strip, independent of export size.
 async function samples(item) {

@@ -33,3 +33,5 @@ Edit the profiles in `lib/looks.js`. Each defines a five-point brightness curve,
 
 - Exports are at least 4K on the long side (3840px); smaller photos are scaled up. Photos over ~16MP are scaled to fit Safari's canvas limit (same aspect ratio). Moody saves at 97% JPEG quality, Digicam at 92%.
 - EXIF is copied into the output, but saving to Photos on iOS through the share sheet strips location and date, so copies land at today's date.
+
+The ⓘ guide compares the original with a live rendering of each look. Before upload it uses [Alamo Square SFO1 by Urban](https://commons.wikimedia.org/wiki/File:Alamo_Square_SFO1.jpg), a public-domain photo bundled as sample.jpg. After upload it uses your first photo.
