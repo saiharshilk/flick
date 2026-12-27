@@ -2,9 +2,12 @@ import { extractExif, readMeta, patchExif, insertExif } from './lib/meta.js';
 import { digicam } from './lib/digicam.js';
 import { moody } from './lib/moody.js';
 
+import { looks } from './lib/looks.js';
+
 const FILTERS = {
   digicam: { run: digicam, tagline: 'your photos, but from 2006', quality: 0.92 },
   moody: { run: moody, tagline: 'your photos, after dark', quality: 0.97 },
+  ...looks,
 };
 
 // Safari can't make canvases over ~16.8MP. Bigger photos (24/48MP iPhone
@@ -27,8 +30,36 @@ let filter = 'digicam';
 
 // ---------- filter choice ----------
 
-const filterPills = [...document.querySelectorAll('[data-filter]')];
-try { const saved = localStorage.getItem('flick.filter'); if (saved in FILTERS) filter = saved; } catch {}
+const filterPills = Object.entries(FILTERS).map(([id, preset]) => {
+  const button = el('button', 'look');
+  button.type = 'button';
+  button.dataset.filter = id;
+  button.title = preset.tagline;
+  button.append(el('span', 'sample'), el('span', '', preset.label || id));
+  $('looks').append(button);
+  return button;
+});
+
+// Use one small center crop for the entire strip, independent of export size.
+async function samples(item) {
+  const crop = el('canvas');
+  crop.width = crop.height = 160;
+  if (item) {
+    const { img } = item.prepared;
+    const w = img.naturalWidth, h = img.naturalHeight, side = Math.min(w, h);
+    crop.getContext('2d').drawImage(img, (w-side)/2, (h-side)/2, side, side, 0, 0, 160, 160);
+  }
+  for (const pill of filterPills) {
+    const canvas = item && await FILTERS[pill.dataset.filter].run(crop, {
+      width: 160, height: 160, seed: item.seed,
+    });
+    if (item && !items.includes(item)) return;
+    const sample = pill.firstElementChild;
+    sample.replaceChildren();
+    if (canvas) sample.append(canvas);
+  }
+}
+try { const saved = localStorage.getItem('flick.filter'); if (Object.hasOwn(FILTERS, saved)) filter = saved; } catch {}
 renderFilter();
 for (const pill of filterPills) {
   pill.addEventListener('click', () => {
@@ -42,7 +73,10 @@ for (const pill of filterPills) {
 
 function renderFilter() {
   for (const pill of filterPills) pill.setAttribute('aria-pressed', String(pill.dataset.filter === filter));
-  $('tagline').textContent = FILTERS[filter].tagline;
+  const active = filterPills.find(p => p.dataset.filter === filter);
+  $('looks').scrollLeft = active.offsetLeft - ($('looks').clientWidth - active.offsetWidth)/2;
+  $('description').textContent = FILTERS[filter].tagline;
+  $('tagline').textContent = FILTERS[filter].label || filter;
 }
 
 // ---------- date stamp toggle ----------
@@ -85,6 +119,7 @@ picker.addEventListener('change', () => {
 clearBtn.addEventListener('click', () => {
   for (const item of items) revoke(item);
   items.length = 0;
+  samples(null);
   prints.innerHTML = '';
   refresh();
 });
@@ -100,14 +135,22 @@ function item0Scroll() {
 
 function enqueue(item) {
   const version = ++item.version;
-  if (!item.out) setDeveloping(item);
+  if (item.out) URL.revokeObjectURL(item.out.preview);
+  item.out = null;
+  setDeveloping(item);
+  refresh();
   queue = queue.then(() => develop(item, version)).catch(() => {});
 }
 
 async function develop(item, version) {
   if (!items.includes(item) || version !== item.version) return;
   try {
-    if (!item.prepared) item.prepared = await prepare(item.file);
+    if (!item.prepared) {
+      item.prepared = await prepare(item.file);
+      if (!items.includes(item)) return revoke(item);
+      if (item === items[0]) samples(item).catch(console.warn);
+      if (version !== item.version) return;
+    }
     const { img, w, h, tiff, date } = item.prepared;
 
     const used = filter;
@@ -126,7 +169,7 @@ async function develop(item, version) {
     item.out = { file: new File([bytes], name, { type: 'image/jpeg', lastModified: item.file.lastModified }), preview };
     showPrint(item);
   } catch (err) {
-    showError(item, err.message);
+    if (version === item.version) showError(item, err.message);
   }
   refresh();
 }

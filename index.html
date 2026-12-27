@@ -106,7 +106,21 @@
     .prompt { color: var(--muted); font-size: .95rem; margin: 0; }
 
     /* ---------- options ---------- */
-    .options { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 26px 0 30px; }
+    #looks {
+      position: relative; display: flex; gap: 6px; overflow-x: auto;
+      padding: 5px; margin: 18px auto 0; scrollbar-width: thin;
+    }
+    .look {
+      flex: 0 0 92px; padding: 4px 4px 7px; color: var(--text); background: transparent;
+      border: 1px solid transparent; border-radius: 6px; cursor: pointer;
+      font: 700 12px/1 var(--mono);
+    }
+    .look[aria-pressed=true] { border-color: var(--text); background: var(--surface); }
+    .sample { display: none; }
+    .sample:not(:empty) { display: block; margin-bottom: 8px; }
+    .sample canvas { width: 80px; height: 80px; display: block; border-radius: 3px; }
+    #description { font: 400 14px/1.4 var(--mono); margin: 10px 0; }
+    .options { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0 22px; }
     .pill {
       font: 400 .85rem/1 var(--mono); color: var(--text); background: var(--surface);
       border: 1.5px solid var(--line); border-radius: 6px; padding: 10px 14px; cursor: pointer; font-weight: 700;
@@ -193,9 +207,9 @@
   </label>
   <p class="prompt" id="prompt">tap the camera to pick photos</p>
 
+  <div id="looks" role="group" aria-label="Camera looks"></div>
+  <p id="description" aria-live="polite"></p>
   <div class="options">
-    <button class="pill" data-filter="digicam" aria-pressed="true" type="button">digicam</button>
-    <button class="pill" data-filter="moody" aria-pressed="false" type="button">moody</button>
     <button class="pill" id="stamp" type="button" aria-pressed="false"><span class="dot" aria-hidden="true"></span>date stamp</button>
   </div>
 

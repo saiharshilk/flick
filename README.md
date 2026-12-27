@@ -11,6 +11,24 @@ Everything runs on your device. Photos are never uploaded.
 - **Digicam**: the early-2000s point-and-shoot look. Soft detail, colored shadow noise, crushed blacks, warm/magenta cast, blooming highlights, cheap in-camera sharpening. An orange date stamp is optional. Settings live in `DIGICAM` in `lib/digicam.js`.
 - **Moody**: dark, clean, expensive. Neighborhood-aware highlights/shadows, midtone darkening that leaves lamps glowing, local contrast, deep blacks with a soft white roll-off, vibrance, light sharpening; full resolution, no grain. Bright daytime scenes get a lighter touch. Settings live in `MOODY` in `lib/moody.js`.
 
+## Camera looks
+
+Swipe the strip to choose a look for the whole batch. The thumbnails use the center of the first photo. Hold a finished print to compare it with the original. Changing the selection starts over from the source, so looks never stack.
+
+These are creative interpretations of recurring traits in reference photos and technical descriptions. Lighting, lenses, scanning and the processing already baked into your file all affect the result. The profiles cannot recreate missing detail or change perspective.
+
+| Look | Reference and treatment |
+| --- | --- |
+| Portrait 400 | [Kodak Portra 400](https://www.kodakprofessional.com/sites/default/files/2025-07/e4050.pdf) inspired a gentle portrait palette with warm highlights, lifted blacks and fine grain. |
+| Toy 120 | [Holga lens example](https://www.lomography.com/cameras/3317691-nikon-d70s/photos/17530935) inspired progressively softer focus and darker corners. The original frame stays intact. |
+| Silver | An original monochrome street print with strong midtone contrast, red-sensitive grayscale conversion and visible grain. |
+| Pocket 07 | [Canon IXUS 70 / SD1000 high-ISO tests](https://www.photographyblog.com/pages/reviews/reviews_canon_digital_ixus_70_2.php) inspired the shadow noise and smoothing. Cool whites are a creative choice. |
+| Chrome | [Fujifilm Classic Chrome](https://www.fujifilm-x.com/global/products/film-simulation/classic-chrome/) inspired muted color and cool shadows. |
+| Positive | [Ricoh GR III Positive Film](https://www.ricoh-imaging.co.jp/english/support/qa/gr-3/) inspired strong saturation, paired here with crisp local contrast. |
+| Studio | An original clean digital profile with open shadows, restrained color and local sharpening, without added noise. |
+
+Edit the profiles in `lib/looks.js`. Each defines a five-point brightness curve, saturation and optional color, lens and texture settings. All seven export at 97% JPEG quality.
+
 ## Notes
 
 - Exports are at least 4K on the long side (3840px); smaller photos are scaled up. Photos over ~16MP are scaled to fit Safari's canvas limit (same aspect ratio). Moody saves at 97% JPEG quality, Digicam at 92%.
