@@ -22,12 +22,16 @@ These are creative interpretations of recurring traits in reference photos and t
 | Portrait 400 | [Kodak Portra 400](https://www.kodakprofessional.com/sites/default/files/2025-07/e4050.pdf) inspired a gentle portrait palette with warm highlights, lifted blacks and fine grain. |
 | Toy 120 | [Holga lens example](https://www.lomography.com/cameras/3317691-nikon-d70s/photos/17530935) inspired progressively softer focus and darker corners. The original frame stays intact. |
 | Silver | An original monochrome street print with strong midtone contrast, red-sensitive grayscale conversion and visible grain. |
-| Pocket 07 | [Canon IXUS 70 / SD1000 high-ISO tests](https://www.photographyblog.com/pages/reviews/reviews_canon_digital_ixus_70_2.php) inspired the shadow noise and smoothing. Cool whites are a creative choice. |
-| Chrome | [Fujifilm Classic Chrome](https://www.fujifilm-x.com/global/products/film-simulation/classic-chrome/) inspired muted color and cool shadows. |
+| Pocket 07 | [Canon IXUS 70 / SD1000 high-ISO tests](https://www.photographyblog.com/pages/reviews/reviews_canon_digital_ixus_70_2.php) inspired the shadow noise and smoothing. Scene brightness approximates ISO, so darker scenes get more noise. |
+| Chrome | [Fujifilm Classic Chrome](https://www.fujifilm-x.com/global/products/film-simulation/classic-chrome/) inspired muted color, selective magenta reduction and cool shadows. |
 | Positive | [Ricoh GR III Positive Film](https://www.ricoh-imaging.co.jp/english/support/qa/gr-3/) inspired strong saturation, paired here with crisp local contrast. |
+| Sony α FL and IN | [Sony Creative Looks](https://www.sony.com/electronics/support/articles/00297211) describe FL as contrasty with pronounced skies and greens, and IN as matte with subdued color. |
+| Fujifilm Eterna Bleach Bypass | [Fujifilm](https://www.fujifilm-x.com/en-us/products/film-simulation/eterna-bleach-bypass/) pairs high contrast with low saturation. |
+| Olympus PEN Pop Art | [PEN art filter guide](https://learning.omsystem.com/PEN/zz_html_manual/en/taking_pictures_using_art_28.html) inspired a strong color boost. |
+| Lumix GX9 L.Monochrome D | [Panasonic GX9 manual, page 63](https://help.na.panasonic.com/wp-content/uploads/2023/02/DCGX9_DVQX1379ZA_ENG.pdf#page=63) describes emphatic highlights and shadows in monochrome. |
 | Studio | An original clean digital profile with open shadows, restrained color and local sharpening, without added noise. |
 
-Edit the profiles in `lib/looks.js`. Each defines a five-point brightness curve, saturation and optional color, lens and texture settings. All seven export at 97% JPEG quality.
+Edit the profiles in `lib/looks.js`. Each defines a five-point brightness curve, saturation and optional color, lens and texture settings. All twelve export at 97% JPEG quality.
 
 ## Notes
 

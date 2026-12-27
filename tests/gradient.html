@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Full-size JPEG regression test</title>
+<p id="status">
+  Checking that each filter preserves the vertical gradient across 128-row
+  strips…
+</p>
+<script type="module">
+  try {
+    const { looks } = await import("../lib/looks.js");
+    const source = document.createElement("canvas");
+    source.width = 3840;
+    source.height = 2559;
+    const ctx = source.getContext("2d");
+    const gradient = ctx.createLinearGradient(0, 0, 0, 2559);
+    gradient.addColorStop(0, "#111");
+    gradient.addColorStop(1, "#eee");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 3840, 2559);
+    for (const [id, p] of Object.entries(looks)) {
+      const c = p.run(source, { width: 3840, height: 2559, seed: 456 });
+      const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.97));
+      const img = await createImageBitmap(blob);
+      const sm = document.createElement("canvas");
+      sm.width = 1;
+      sm.height = 20;
+      const x = sm.getContext("2d");
+      x.imageSmoothingQuality = "high";
+      x.drawImage(img, 0, 0, 1, 20);
+      const data = x.getImageData(0, 0, 1, 20).data;
+      if (data[76] - data[0] < 105 || data[40] - data[0] < 55) throw Error(id);
+      img.close();
+      c.width = 0;
+    }
+    document.querySelector("#status").textContent =
+      "All profile exports passed.";
+  } catch (error) {
+    document.querySelector("#status").textContent = "Failed: " + error.message;
+    throw error;
+  }
+</script>
